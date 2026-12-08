@@ -1,6 +1,14 @@
 # Web-Recon
 
-**v0.2.0-beta** — primera versión fuera de pruebas puramente internas.
+> 🛑 **Proyecto archivado — sin mantenimiento.** La continuación activa de esta herramienta
+> es **[Nexrecon](https://github.com/wh1t3w1s4/nexrecon)**, una reescritura completa en
+> Python que ya la ha superado con creces (recon pasivo y activo, sondas de detección de
+> SQLi/XSS/SSTI/IDOR/SSRF, descubrimiento de API y OpenAPI/GraphQL, priorización de CVEs por
+> EPSS/CISA KEV, informes Markdown/JSON/HTML...). Este repo se conserva solo como referencia
+> histórica; todo el desarrollo, los fixes y las features nuevas van a Nexrecon.
+
+**v0.2.0-beta** — última versión de este script en bash, sin desarrollo activo desde que
+empezó la reescritura en Python.
 
 > ⚠️ Puede tener comportamiento inconsistente en targets con configuraciones poco habituales (wildcard DNS agresivo, SPAs con enrutado del lado del cliente, WAFs muy agresivos). No recomendada para entornos críticos sin supervisión.
 
@@ -159,10 +167,6 @@ Salvo que uses `-n`, cada ejecución crea `<ruta_base>/<target>_<timestamp>/` co
 - `subdominios_vivos.txt` — subdominios que respondieron correctamente, tras verificación con `httpx` (no se genera en modo `-s`).
 - `wordpress.txt` — solo si se detecta WordPress y `wpscan` reporta hallazgos.
 
-## Ejemplo de salida
-
-> [ Pega aquí un escaneo real anonimizado, actualizado con los módulos de vulnerabilidades por versión, cabeceras/cookies y bypass de 403 ]
-
 ## Wordlists
 
 - **Directorios:** `big.txt` (ruta por defecto: `/usr/share/dirb/wordlists/big.txt`, instalada vía `dirb`). También disponible en SecLists si prefieres cambiar la ruta manualmente.
@@ -177,10 +181,6 @@ Limitaciones:
 - Un backport de seguridad puede generar falso positivo.
 - Solo cubre lo añadido manualmente a `VULN_DB`.
 - Un WAF u otra mitigación puede impedir la explotación real aunque la versión coincida.
-
-## Feedback y reporte de bugs
-
-Abre un [Issue](https://github.com/wh1t3w1s4/Web-Recon/issues) con el comando exacto que ejecutaste, la salida obtenida (o error completo), y tu sistema operativo.
 
 ## Uso responsable
 
